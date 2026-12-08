@@ -161,7 +161,9 @@ async function saveImage(it, hidden){
   }catch(e){ toast('保存に失敗しました'); }
 }
 function currentList(){
-  return state.cat === 'すべて' ? IDEAS : IDEAS.filter(i => i.category === state.cat);
+  if(state.cat === 'すべて') return IDEAS;
+  if(state.cat === '新着') return IDEAS.slice().sort((a,b)=>b.num-a.num).slice(0,30);
+  return IDEAS.filter(i => i.category === state.cat);
 }
 function render(){
   const list = currentList();
@@ -218,6 +220,7 @@ function renderCatPanel(){
     panel.appendChild(btn);
   };
   mk('すべて', IDEAS.length);
+  mk('新着', Math.min(30, IDEAS.length));
   for(const [c, n] of categories()) mk(c, n);
 }
 document.getElementById('catBtn').addEventListener('click', (e)=>{
